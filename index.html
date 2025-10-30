@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutbolPro RPG - El Juego Definitivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: #fbbf24;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+            to { text-shadow: 0 0 40px rgba(251, 191, 36, 0.8), 0 0 60px rgba(251, 191, 36, 0.6); }
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            color: #1e3c72;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3c72;
+            transform: translateY(-5px);
+        }
+
+        .features {
+            padding: 80px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 20px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.6);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+
+        .feature-card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .gameplay {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .gameplay h2 {
+            font-size: 48px;
+            margin-bottom: 40px;
+        }
+
+        .gameplay-video {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .gameplay-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gameplay-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(251, 191, 36, 0.5);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            margin-top: 80px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #fbbf24;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"> FutbolPro RPG</div>
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#caracteristicas">Características</a>
+            <a href="#gameplay">Gameplay</a>
+            <a href="#comunidad">Comunidad</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>CONVIÉRTETE EN LEYENDA</h1>
+        <p>Vive la experiencia definitiva del fútbol roleplay. Crea tu jugador, únete a equipos legendarios y conquista el mundo.</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="alert('¡Gracias por tu interés! Próximamente disponible.')">Jugar Ahora</button>
+            <button class="btn btn-secondary" onclick="alert('Descarga iniciada...')">Descargar Demo</button>
+        </div>
+    </section>
+
+    <section class="features" id="caracteristicas">
+        <h2>Características Épicas</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Modo Carrera Inmersivo</h3>
+                <p>Comienza desde las divisiones inferiores y llega hasta la élite mundial. Cada decisión cuenta en tu camino a la gloria.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Multijugador Online</h3>
+                <p>Únete a miles de jugadores en partidos en línea. Forma equipos, compite en ligas y torneos globales.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Personalización Total</h3>
+                <p>Crea tu jugador único con habilidades, apariencia y estilo de juego personalizados. Desarrolla tu leyenda.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Torneos Competitivos</h3>
+                <p>Participa en ligas semanales, copas y eventos especiales con premios exclusivos y reconocimiento mundial.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Estadísticas Detalladas</h3>
+                <p>Analiza cada aspecto de tu rendimiento. Mejora tácticamente con datos en tiempo real y replays.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"></div>
+                <h3>Clubes Auténticos</h3>
+                <p>Juega con equipos reales de todo el mundo. Licencias oficiales y estadios icónicos te esperan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gameplay" id="gameplay">
+        <h2>Mira el Gameplay</h2>
+        <div class="gameplay-video">
+            <div class="gameplay-placeholder" onclick="alert('Video próximamente disponible')">
+                ▶ Ver Trailer Oficial
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="comunidad">
+        <h3>Únete a Nuestra Comunidad</h3>
+        <p>Más de 500,000 jugadores ya están jugando</p>
+        <div class="social-links">
+            <a href="#" onclick="alert('Síguenos en Discord')"></a>
+            <a href="#" onclick="alert('Síguenos en Twitter')"></a>
+            <a href="#" onclick="alert('Síguenos en YouTube')"></a>
+            <a href="#" onclick="alert('Síguenos en Twitch')"></a>
+        </div>
+        <p style="margin-top: 30px; opacity: 0.7;">© 2025 FutbolPro RPG. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
